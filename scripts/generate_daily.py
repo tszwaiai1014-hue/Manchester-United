@@ -169,38 +169,85 @@ def fetch_espn_data(edition_date: str) -> dict[str, Any]:
         print(f"[警告] ESPN 積分榜抓取失敗: {exc}")
 
     try:
-        sch = json.loads(http_get_text("https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/360/schedule"))
+        hk_tz = dt.timezone(dt.timedelta(hours=8))
         completed, future = [], []
-        for ev in sch.get("events", []):
-            comp = ev["competitions"][0]
-            state = comp["status"]["type"]["state"]
-            competitors = comp["competitors"]
-            home_t = next(c for c in competitors if c["homeAway"] == "home")
-            away_t = next(c for c in competitors if c["homeAway"] == "away")
-            ev_dt = dt.datetime.fromisoformat(ev["date"].replace("Z", "+00:00")).astimezone(dt.timezone(dt.timedelta(hours=8)))
-            is_home_utd = str(home_t["team"]["id"]) == "360"
-            opp = away_t["team"]["shortDisplayName"] if is_home_utd else home_t["team"]["shortDisplayName"]
-            if state == "post":
-                hs, as_ = int(home_t["score"]["value"]), int(away_t["score"]["value"])
-                res = "D" if hs == as_ else ("W" if (is_home_utd and hs > as_) or (not is_home_utd and as_ > hs) else "L")
-                completed.append({
-                    "dt": ev_dt,
-                    "date": ev_dt.strftime("%Y-%m-%d"),
-                    "result": res,
-                    "summary": f"{home_t['team']['shortDisplayName']} {hs}–{as_} {away_t['team']['shortDisplayName']}",
-                })
-            else:
-                future.append({
-                    "dt": ev_dt,
-                    "date": ev_dt.strftime("%m/%d %H:%M"),
-                    "date_full": ev_dt.strftime("%Y-%m-%d %H:%M"),
-                    "opponent": opp,
-                    "home": "曼聯" if is_home_utd else home_t["team"]["shortDisplayName"],
-                    "away": "曼聯" if not is_home_utd else away_t["team"]["shortDisplayName"],
-                    "venue_code": "H" if is_home_utd else "A",
-                    "venue": comp.get("venue", {}).get("fullName", ""),
-                    "competition": "英超",
-                })
+        seen_ids: set[str] = set()
+
+        def parse_events(events_list: list[dict[str, Any]]) -> None:
+            for ev in events_list:
+                ev_id = str(ev.get("id", ""))
+                if ev_id and ev_id in seen_ids:
+                    continue
+                if ev_id:
+                    seen_ids.add(ev_id)
+                comp = ev["competitions"][0]
+                state = comp["status"]["type"]["state"]
+                competitors = comp["competitors"]
+                home_t = next(c for c in competitors if c["homeAway"] == "home")
+                away_t = next(c for c in competitors if c["homeAway"] == "away")
+                ev_dt = dt.datetime.fromisoformat(ev["date"].replace("Z", "+00:00")).astimezone(hk_tz)
+                is_home_utd = str(home_t["team"]["id"]) == "360"
+                opp = away_t["team"]["shortDisplayName"] if is_home_utd else home_t["team"]["shortDisplayName"]
+                if state == "post":
+                    hs = int(float(home_t.get("score", {}).get("value", 0)))
+                    as_ = int(float(away_t.get("score", {}).get("value", 0)))
+                    res = "D" if hs == as_ else ("W" if (is_home_utd and hs > as_) or (not is_home_utd and as_ > hs) else "L")
+                    completed.append({
+                        "dt": ev_dt,
+                        "date": ev_dt.strftime("%Y-%m-%d"),
+                        "result": res,
+                        "summary": f"{home_t['team']['shortDisplayName']} {hs}–{as_} {away_t['team']['shortDisplayName']}",
+                    })
+                else:
+                    score_txt = "VS"
+                    status_txt = "下一場焦點戰"
+                    if state == "in":
+                        hs = int(float(home_t.get("score", {}).get("value", 0)))
+                        as_ = int(float(away_t.get("score", {}).get("value", 0)))
+                        score_txt = f"{hs} – {as_}"
+                        status_txt = comp["status"]["type"].get("shortDetail") or "進行中"
+                    future.append({
+                        "dt": ev_dt,
+                        "date": ev_dt.strftime("%m/%d %H:%M"),
+                        "date_full": ev_dt.strftime("%Y-%m-%d %H:%M HKT"),
+                        "opponent": opp,
+                        "home": "曼聯 Man Utd" if is_home_utd else home_t["team"]["shortDisplayName"],
+                        "away": "曼聯 Man Utd" if not is_home_utd else away_t["team"]["shortDisplayName"],
+                        "score": score_txt,
+                        "status": status_txt,
+                        "venue_code": "H" if is_home_utd else "A",
+                        "venue": comp.get("venue", {}).get("fullName", "Old Trafford"),
+                        "competition": "英超聯賽",
+                    })
+
+        # 1) Completed results
+        try:
+            sch_past = json.loads(http_get_text("https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/360/schedule"))
+            parse_events(sch_past.get("events", []))
+        except Exception as exc:
+            print(f"[警告] ESPN 已完賽賽程抓取失敗: {exc}")
+
+        # 2) Upcoming fixtures (?fixture=true)
+        for fixture_url in (
+            "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/360/schedule?fixture=true",
+            "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/teams/360/schedule?fixture=true",
+        ):
+            try:
+                sch_fut = json.loads(http_get_text(fixture_url))
+                parse_events(sch_fut.get("events", []))
+                if future:
+                    break
+            except Exception as exc:
+                print(f"[警告] ESPN 未來賽程抓取失敗 ({fixture_url}): {exc}")
+
+        # 3) Fallback nextEvent from team overview endpoint
+        if not future:
+            try:
+                team_info = json.loads(http_get_text("https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/360"))
+                parse_events(team_info.get("team", {}).get("nextEvent", []))
+            except Exception as exc:
+                print(f"[警告] ESPN 球隊下一場資訊抓取失敗: {exc}")
+
         completed.sort(key=lambda x: x["dt"])
         if completed:
             last = completed[-1]
@@ -215,12 +262,12 @@ def fetch_espn_data(edition_date: str) -> dict[str, Any]:
                 "venue": nxt["venue"],
                 "home": nxt["home"],
                 "away": nxt["away"],
-                "score": "VS",
-                "status": "下一場焦點戰",
+                "score": nxt["score"],
+                "status": nxt["status"],
                 "note": "",
             }
             upcoming = [
-                {"opponent": f["opponent"], "venue_code": f["venue_code"], "date": f["date"], "competition": f["competition"]}
+                {"opponent": f["opponent"], "venue_code": f["venue_code"], "date": f["date"], "competition": "英超"}
                 for f in future[:5]
             ]
     except Exception as exc:
@@ -464,7 +511,7 @@ def main() -> None:
     existing_archives = json.loads(ARCHIVE_INDEX_PATH.read_text(encoding="utf-8")) if ARCHIVE_INDEX_PATH.exists() else []
     legend = select_legend(edition_date, existing_archives)
 
-    ai_mode = "免 API Key 自動繁中模式"
+    ai_mode = ""
     curated: Optional[dict[str, Any]] = None
     if ai_base and ai_key and ai_model:
         try:
@@ -532,7 +579,7 @@ def main() -> None:
                 "title_en": p["title_en"] if p["title_en"] != q_zh else "",
                 "url": p["url"],
             })
-        editor_brief = "本日以「免 API Key 自動繁中模式」即時彙整香港體育媒體與英國各大足球媒體最新曼聯動態，並自動將英文報導翻譯成繁體中文。"
+        editor_brief = f"今日紅魔焦點：{h_title}。以下為您精選最新曼聯動態、賽程積分、球評觀點及今日昔日名宿專欄。"
 
     d = dt.date.fromisoformat(edition_date)
     weekdays = ["一", "二", "三", "四", "五", "六", "日"]
@@ -550,7 +597,7 @@ def main() -> None:
         "pundits": pundit_items,
         "upcoming_fixtures": espn["upcoming"],
         "standings": espn["standings"],
-        "standings_note": "資料來源：ESPN / 英超聯賽",
+        "standings_note": "英超最新積分",
         "legend": legend,
     }
 

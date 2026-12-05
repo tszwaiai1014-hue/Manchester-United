@@ -1336,14 +1336,6 @@
         <span class="ticker-stat" id="tickerLeague"></span>
         <span class="ticker-stat" id="tickerNext"></span>
       </div>
-      <div class="source-chips">
-        <span class="source-chip">LiveScore</span>
-        <span class="source-chip">Goal.com</span>
-        <span class="source-chip">Google News</span>
-        <span class="source-chip">X 名記</span>
-        <span class="source-chip">BBC / Sky / Athletic</span>
-        <span class="source-chip" id="aiModeChip">AI 整理</span>
-      </div>
     </div>
   </div>
 
@@ -1401,7 +1393,7 @@
               <span class="last-result-label" id="lastMatchDate">上一場聯賽戰果</span>
               <strong id="lastMatchText"></strong>
             </div>
-            <a class="read-link" href="https://www.livescore.com/en/football/team/manchester-united/3002/overview/" target="_blank" rel="noopener noreferrer">LiveScore ↗</a>
+            <a class="read-link" href="https://www.livescore.com/en/football/team/manchester-united/" target="_blank" rel="noopener noreferrer">即時比分 ↗</a>
           </div>
           <div class="form-strip" style="margin-top: 12px;">
             <span class="form-strip-label">英超近 5 場走勢</span>
@@ -1442,8 +1434,8 @@
           <div class="pundits-banner">
             <img src="__BASE_PATH__assets/cover-pundits.svg" alt="戰術與評論員視角" />
             <div class="pundits-banner-text">
-              <h3>名宿交鋒・媒體深度剖析</h3>
-              <p>彙整 Sky Sports、The Overlap、The Athletic、Goal.com 及各方球評對曼聯的最新尖銳觀點</p>
+              <h3>名宿交鋒・深度戰術視角</h3>
+              <p>精選各大球評、名宿與戰術專欄對曼聯的最新尖銳觀點與深度剖析</p>
             </div>
           </div>
 
@@ -1456,7 +1448,7 @@
         <div class="widget">
           <div class="widget-title">
             <span>📅 未來賽程表</span>
-            <a href="https://www.livescore.com/en/football/team/manchester-united/3002/fixtures/" target="_blank" rel="noopener noreferrer">完整賽程 ↗</a>
+            <a href="https://www.livescore.com/en/football/team/manchester-united/fixtures/" target="_blank" rel="noopener noreferrer">完整賽程 ↗</a>
           </div>
           <div class="fixture-list" id="upcomingList"></div>
         </div>
@@ -1489,12 +1481,12 @@
             <span>🔗 曼聯官方與媒體直達</span>
           </div>
           <div class="portal-grid">
-            <a class="portal-btn" href="https://www.livescore.com/en/football/team/manchester-united/3002/overview/" target="_blank" rel="noopener noreferrer"><span>LiveScore</span><span>↗</span></a>
+            <a class="portal-btn" href="https://www.livescore.com/en/football/team/manchester-united/" target="_blank" rel="noopener noreferrer"><span>LiveScore</span><span>↗</span></a>
             <a class="portal-btn" href="https://www.goal.com/en/team/manchester-united/c6bf7r1uz0dorxdmhbfunac0j" target="_blank" rel="noopener noreferrer"><span>Goal.com</span><span>↗</span></a>
             <a class="portal-btn" href="https://www.skysports.com/manchester-united" target="_blank" rel="noopener noreferrer"><span>Sky Sports</span><span>↗</span></a>
             <a class="portal-btn" href="https://www.bbc.com/sport/football/teams/manchester-united" target="_blank" rel="noopener noreferrer"><span>BBC Sport</span><span>↗</span></a>
             <a class="portal-btn" href="https://news.google.com/search?q=Manchester+United" target="_blank" rel="noopener noreferrer"><span>Google News</span><span>↗</span></a>
-            <a class="portal-btn" href="https://x.com/search?q=%22Manchester%20United%22%20OR%20%23MUFC&f=live" target="_blank" rel="noopener noreferrer"><span>X.com 即時</span><span>↗</span></a>
+            <a class="portal-btn" href="https://x.com/search?q=%22Manchester%20United%22%20OR%20%23MUFC&f=live" target="_blank" rel="noopener noreferrer"><span>X 即時討論</span><span>↗</span></a>
           </div>
         </div>
       </aside>
@@ -1560,12 +1552,11 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        <strong>紅魔日報 Red Devils Daily</strong> — 每日曼聯新聞、賽程與名宿精選自動化網頁系統<br />
-        出刊日期：<span id="footerDate"></span> ｜ 產生時間：<span id="footerGenTime"></span>
+        <strong>紅魔日報 Red Devils Daily</strong> — 每日曼聯新聞、賽程與名宿精選<br />
+        出刊日期：<span id="footerDate"></span> ｜ 更新時間：<span id="footerGenTime"></span>
       </div>
       <div style="text-align: right;">
-        所有新聞與圖片版權均屬原發布媒體及作者所有，本頁僅作個人資訊彙整與翻譯摘要用途。<br />
-        來源涵蓋 LiveScore、Goal.com、Google News、X 記者動態、BBC Sport、Sky Sports、The Guardian 與 The Athletic。
+        所有報導與圖片版權均屬原發布作者及機構所有，本頁僅作個人資訊整理與閱讀用途。
       </div>
     </div>
   </footer>
@@ -1620,7 +1611,6 @@
 
       // Header & Ticker
       document.getElementById("editionDateBadge").textContent = edition.date_display || edition.date;
-      document.getElementById("aiModeChip").textContent = edition.ai_mode || "AI 繁中整理";
       const utdRow = (edition.standings || []).find(r => r.is_utd);
       document.getElementById("tickerLeague").innerHTML = utdRow
         ? `英超排名：<strong>第 ${esc(utdRow.pos)} 位（${esc(utdRow.pts)} 分／${esc(utdRow.played)} 賽）</strong>`

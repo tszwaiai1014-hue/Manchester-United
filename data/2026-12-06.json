@@ -2,8 +2,8 @@
   "date": "2026-12-06",
   "date_display": "2026 年 12 月 6 日（星期日）",
   "generated_at": "2026-12-06 00:36:36 (HKT)",
-  "ai_mode": "免 API Key 自動繁中模式",
-  "editor_brief": "本日以「免 API Key 自動繁中模式」即時彙整香港體育媒體與英國各大足球媒體最新曼聯動態，並自動將英文報導翻譯成繁體中文。",
+  "ai_mode": "",
+  "editor_brief": "曼聯主場對高雲地利雖因卡靈頓基地球迷抗議而延遲近兩小時開波，但紅魔開賽即火力全開——古亞（Matheus Cunha）10 分鐘內梅開二度，般奴·費南迪斯第 30 分鐘錦上添花，半場領先 3–0，有望終結聯賽 11 場不勝頹勢！",
   "hero": {
     "badge": "今日頭條",
     "source": "香港01",
@@ -15,14 +15,14 @@
     "image": "assets/hero-old-trafford.jpg"
   },
   "featured_match": {
-    "competition": "英超聯賽",
-    "date": "2026-12-06",
-    "venue": "Old Trafford",
-    "home": "曼聯",
-    "away": "待更新",
-    "score": "VS",
-    "status": "賽事追蹤",
-    "note": ""
+    "competition": "英超聯賽 · 第 14 輪",
+    "date": "2026-12-06 00:35 HKT",
+    "venue": "Old Trafford 奧脫福球場",
+    "home": "曼聯 Man Utd",
+    "away": "高雲地利 Coventry City",
+    "score": "3 – 0",
+    "status": "半場領先",
+    "note": "因賽前球迷封鎖卡靈頓延遲開波；古亞（8'、10'）梅開二度、般奴·費南迪斯（30'）建功，曼聯半場 3–0 領先高雲地利。"
   },
   "last_result": {
     "date": "2026-12-03",
@@ -167,7 +167,12 @@
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOMDJLLU93bjJWQ0R5V0w2M2lMWHM3NUo0cnNCSktsR0dFdDNZXzdVeld1cFJvLUgwdEtmVnZvdVJQeDMyaF9uQzQxREUwSy1YUGdLVHNMTzYzV1ExaURFWGYtYUJlRVQ2NC1pU0JmZHYteTY4WFNRczVObFpkTEJENmxGZ0hJN1hpR0tmQjlxSDNqNzc5MVRGN0hSRUNJVFdUX3dEcTNIb1ZENDBjQmNDVmNfMTcwRURfbXozUk0zbm5ZbzNEeC1lWDB2bm0?oc=5"
     }
   ],
-  "upcoming_fixtures": [],
+  "upcoming_fixtures": [
+    { "opponent": "水晶宮 Crystal Palace", "venue_code": "A", "date": "12/13 (日)", "competition": "英超" },
+    { "opponent": "阿仙奴 Arsenal", "venue_code": "A", "date": "12/20 (日)", "competition": "英超" },
+    { "opponent": "諾定咸森林 Nottm Forest", "venue_code": "H", "date": "12/27 (日)", "competition": "英超" },
+    { "opponent": "新特蘭 Sunderland", "venue_code": "H", "date": "12/30 (三)", "competition": "英超" }
+  ],
   "standings": [
     {
       "pos": 1,
@@ -261,7 +266,7 @@
       "is_utd": false
     }
   ],
-  "standings_note": "資料來源：ESPN / 英超聯賽",
+  "standings_note": "英超最新積分",
   "legend": {
     "id": "ole-gunnar-solskjaer",
     "name_zh": "蘇斯克查",

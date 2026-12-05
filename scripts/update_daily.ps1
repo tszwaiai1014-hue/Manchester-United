@@ -265,44 +265,65 @@ function Fetch-EspnStandingsAndFixtures() {
     }
 
     try {
-        $sch = Invoke-RestMethod -Uri "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/360/schedule" -TimeoutSec 12
-        $events = @($sch.events)
         $completed = @()
         $future = @()
-        foreach ($ev in $events) {
-            $comp = $ev.competitions[0]
-            $state = $comp.status.type.state
-            $homeTeam = ($comp.competitors | Where-Object { $_.homeAway -eq "home" } | Select-Object -First 1)
-            $awayTeam = ($comp.competitors | Where-Object { $_.homeAway -eq "away" } | Select-Object -First 1)
-            $evDate = ([DateTime]::Parse($ev.date)).ToLocalTime()
-            $isHomeUtd = ($homeTeam.team.id -eq "360")
-            $oppName = if ($isHomeUtd) { $awayTeam.team.shortDisplayName } else { $homeTeam.team.shortDisplayName }
+        $seenIds = @{}
 
-            if ($state -eq "post") {
-                $hScore = [int]$homeTeam.score.value
-                $aScore = [int]$awayTeam.score.value
-                $utdRes = if ($hScore -eq $aScore) { "D" }
-                          elseif (($isHomeUtd -and $hScore -gt $aScore) -or (-not $isHomeUtd -and $aScore -gt $hScore)) { "W" }
-                          else { "L" }
-                $completed += [PSCustomObject]@{
-                    date_obj = $evDate
-                    date_str = $evDate.ToString("yyyy-MM-dd")
-                    result   = $utdRes
-                    summary  = "$($homeTeam.team.shortDisplayName) $hScore–$aScore $($awayTeam.team.shortDisplayName)"
+        $urls = @(
+            "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/360/schedule",
+            "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/360/schedule?fixture=true",
+            "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/teams/360/schedule?fixture=true"
+        )
+        foreach ($u in $urls) {
+            try {
+                $sch = Invoke-RestMethod -Uri $u -TimeoutSec 12
+                foreach ($ev in @($sch.events)) {
+                    $evId = [string]$ev.id
+                    if ($evId -and $seenIds.ContainsKey($evId)) { continue }
+                    if ($evId) { $seenIds[$evId] = $true }
+                    $comp = $ev.competitions[0]
+                    $state = $comp.status.type.state
+                    $homeTeam = ($comp.competitors | Where-Object { $_.homeAway -eq "home" } | Select-Object -First 1)
+                    $awayTeam = ($comp.competitors | Where-Object { $_.homeAway -eq "away" } | Select-Object -First 1)
+                    $evDate = ([DateTime]::Parse($ev.date)).ToLocalTime()
+                    $isHomeUtd = ($homeTeam.team.id -eq "360")
+                    $oppName = if ($isHomeUtd) { $awayTeam.team.shortDisplayName } else { $homeTeam.team.shortDisplayName }
+
+                    if ($state -eq "post") {
+                        $hScore = [int]$homeTeam.score.value
+                        $aScore = [int]$awayTeam.score.value
+                        $utdRes = if ($hScore -eq $aScore) { "D" }
+                                  elseif (($isHomeUtd -and $hScore -gt $aScore) -or (-not $isHomeUtd -and $aScore -gt $hScore)) { "W" }
+                                  else { "L" }
+                        $completed += [PSCustomObject]@{
+                            date_obj = $evDate
+                            date_str = $evDate.ToString("yyyy-MM-dd")
+                            result   = $utdRes
+                            summary  = "$($homeTeam.team.shortDisplayName) $hScore–$aScore $($awayTeam.team.shortDisplayName)"
+                        }
+                    } else {
+                        $scoreTxt = "VS"
+                        $statusTxt = "下一場焦點戰"
+                        if ($state -eq "in") {
+                            $scoreTxt = "$([int]$homeTeam.score.value) – $([int]$awayTeam.score.value)"
+                            $statusTxt = if ($comp.status.type.shortDetail) { $comp.status.type.shortDetail } else { "進行中" }
+                        }
+                        $future += [PSCustomObject]@{
+                            date_obj    = $evDate
+                            date        = $evDate.ToString("MM/dd HH:mm")
+                            date_full   = $evDate.ToString("yyyy-MM-dd HH:mm HKT")
+                            opponent    = $oppName
+                            home        = if ($isHomeUtd) { "曼聯 Man Utd" } else { $homeTeam.team.shortDisplayName }
+                            away        = if (-not $isHomeUtd) { "曼聯 Man Utd" } else { $awayTeam.team.shortDisplayName }
+                            score       = $scoreTxt
+                            status      = $statusTxt
+                            venue_code  = if ($isHomeUtd) { "H" } else { "A" }
+                            venue       = $comp.venue.fullName
+                            competition = "英超聯賽"
+                        }
+                    }
                 }
-            } else {
-                $future += [PSCustomObject]@{
-                    date_obj    = $evDate
-                    date        = $evDate.ToString("MM/dd HH:mm")
-                    date_full   = $evDate.ToString("yyyy-MM-dd HH:mm")
-                    opponent    = $oppName
-                    home        = if ($isHomeUtd) { "曼聯" } else { $homeTeam.team.shortDisplayName }
-                    away        = if (-not $isHomeUtd) { "曼聯" } else { $awayTeam.team.shortDisplayName }
-                    venue_code  = if ($isHomeUtd) { "H" } else { "A" }
-                    venue       = $comp.venue.fullName
-                    competition = "英超"
-                }
-            }
+            } catch {}
         }
         $completed = @($completed | Sort-Object -Property date_obj)
         if ($completed.Count -gt 0) {
@@ -325,8 +346,8 @@ function Fetch-EspnStandingsAndFixtures() {
                 venue       = $next.venue
                 home        = $next.home
                 away        = $next.away
-                score       = "VS"
-                status      = "下一場焦點戰"
+                score       = $next.score
+                status      = $next.status
                 note        = ""
             }
             $upcoming = @($future | Select-Object -First 5 | ForEach-Object {
@@ -334,7 +355,7 @@ function Fetch-EspnStandingsAndFixtures() {
                     opponent    = $_.opponent
                     venue_code  = $_.venue_code
                     date        = $_.date
-                    competition = $_.competition
+                    competition = "英超"
                 }
             })
         }
@@ -546,7 +567,7 @@ if (Test-Path $ArchiveIndexPath) {
 }
 $legend = Select-LegendOfDay -EditionDate $Date -ArchiveList $existingArchives
 
-$aiMode = "免 API Key 自動繁中模式"
+$aiMode = ""
 $curated = $null
 
 if ($aiBaseUrl -and $aiApiKey -and $aiModel) {
@@ -627,7 +648,7 @@ if ($curated) {
         }
     }
 
-    $editorBrief = "本日以「免 API Key 自動繁中模式」即時彙整香港體育媒體、BBC Sport、The Guardian、Goal.com、LiveScore、Sky Sports 與 X 記者最新動態，並自動將英文報導翻譯成繁體中文。如需更深度的 AI 去重與總編點評，亦可在 .env 接上 OpenRouter、Groq、DeepSeek、GitHub Models 或本機 Ollama。"
+    $editorBrief = "今日紅魔焦點：$heroTitleZh。以下為您精選最新曼聯動態、賽程積分、球評觀點及今日昔日名宿專欄。"
 }
 
 $dtObj = [DateTime]::ParseExact($Date, "yyyy-MM-dd", $null)
@@ -648,7 +669,7 @@ $editionObj = [PSCustomObject]@{
     pundits           = @($punditArr)
     upcoming_fixtures = @($espn.upcoming)
     standings         = @($espn.standings)
-    standings_note    = "資料來源：ESPN / 英超聯賽"
+    standings_note    = "英超最新積分"
     legend            = $legend
 }
 
