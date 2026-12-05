@@ -1091,6 +1091,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 18%;
+      transition: opacity 0.35s ease;
     }
     .shirt-badge {
       position: absolute;
@@ -1797,8 +1799,24 @@
       // Legend of the Day
       const lg = edition.legend || {};
       const legendImg = document.getElementById("legendImg");
-      legendImg.src = resolveAsset(lg.image, FALLBACK_LEGEND);
+      const hasDirectLegendPhoto = lg.image && /^https?:\/\//i.test(lg.image);
+      legendImg.src = hasDirectLegendPhoto ? lg.image : resolveAsset(lg.image, FALLBACK_LEGEND);
+      legendImg.alt = lg.name_zh ? `${lg.name_zh} (${lg.name_en || ""})` : "昔日曼聯傳奇球員配圖";
       legendImg.onerror = () => { legendImg.onerror = null; legendImg.src = FALLBACK_LEGEND; };
+      if (!hasDirectLegendPhoto) {
+        const wikiTitle = lg.wiki_title || (lg.name_en || "").replace(/^Sir\s+/i, "").trim().replace(/\s+/g, "_");
+        if (wikiTitle) {
+          fetch(`https://en.wikipedia.org/w/api.php?action=query&origin=*&titles=${encodeURIComponent(wikiTitle)}&prop=pageimages&pithumbsize=900&format=json&redirects=1`)
+            .then(r => r.ok ? r.json() : null)
+            .then(data => {
+              const pages = data && data.query && data.query.pages;
+              const firstPage = pages && Object.values(pages)[0];
+              const thumb = firstPage && firstPage.thumbnail && firstPage.thumbnail.source;
+              if (thumb) legendImg.src = thumb;
+            })
+            .catch(() => {});
+        }
+      }
       document.getElementById("legendShirt").textContent = `#${lg.shirt_number || "7"}`;
       document.getElementById("legendEra").textContent = lg.era || "";
       document.getElementById("legendPos").textContent = lg.position || "";

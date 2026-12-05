@@ -1,6 +1,7 @@
 [
   {
     "id": "eric-cantona",
+    "wiki_title": "Eric_Cantona",
     "name_zh": "艾力·簡東拿",
     "name_en": "Eric Cantona",
     "nickname": "奧脫福國王（King Eric）",
@@ -20,6 +21,7 @@
   },
   {
     "id": "george-best",
+    "wiki_title": "George_Best",
     "name_zh": "佐治·貝斯",
     "name_en": "George Best",
     "nickname": "第五位披頭四（El Beatle）",
@@ -39,6 +41,7 @@
   },
   {
     "id": "roy-keane",
+    "wiki_title": "Roy_Keane",
     "name_zh": "堅尼",
     "name_en": "Roy Keane",
     "nickname": "紅魔鐵血隊長（Keano）",
@@ -58,6 +61,7 @@
   },
   {
     "id": "paul-scholes",
+    "wiki_title": "Paul_Scholes",
     "name_zh": "保羅·史高斯",
     "name_en": "Paul Scholes",
     "nickname": "生薑王子（The Ginger Prince）",
@@ -77,6 +81,7 @@
   },
   {
     "id": "bobby-charlton",
+    "wiki_title": "Bobby_Charlton",
     "name_zh": "卜比·查爾頓爵士",
     "name_en": "Sir Bobby Charlton",
     "nickname": "紅魔紳士傳奇",
@@ -96,6 +101,7 @@
   },
   {
     "id": "peter-schmeichel",
+    "wiki_title": "Peter_Schmeichel",
     "name_zh": "舒米高",
     "name_en": "Peter Schmeichel",
     "nickname": "丹麥鋼門（The Great Dane）",
@@ -115,6 +121,7 @@
   },
   {
     "id": "wayne-rooney",
+    "wiki_title": "Wayne_Rooney",
     "name_zh": "朗尼",
     "name_en": "Wayne Rooney",
     "nickname": "瓦扎（Wazza）",
@@ -134,6 +141,7 @@
   },
   {
     "id": "ryan-giggs",
+    "wiki_title": "Ryan_Giggs",
     "name_zh": "傑斯",
     "name_en": "Ryan Giggs",
     "nickname": "威爾斯巫師（The Welsh Wizard）",
@@ -153,6 +161,7 @@
   },
   {
     "id": "david-beckham",
+    "wiki_title": "David_Beckham",
     "name_zh": "碧咸",
     "name_en": "David Beckham",
     "nickname": "萬人迷／黃金右腳（Becks）",
@@ -172,6 +181,7 @@
   },
   {
     "id": "park-ji-sung",
+    "wiki_title": "Park_Ji-sung",
     "name_zh": "朴智星",
     "name_en": "Park Ji-sung",
     "nickname": "三肺朴（Three-Lung Park）",
@@ -191,6 +201,7 @@
   },
   {
     "id": "nemanja-vidic",
+    "wiki_title": "Nemanja_Vidić",
     "name_zh": "維迪",
     "name_en": "Nemanja Vidić",
     "nickname": "塞爾維亞鐵衛（Vida）",
@@ -210,6 +221,7 @@
   },
   {
     "id": "ole-gunnar-solskjaer",
+    "wiki_title": "Ole_Gunnar_Solskjær",
     "name_zh": "蘇斯克查",
     "name_en": "Ole Gunnar Solskjær",
     "nickname": "娃娃臉殺手（The Baby-Faced Assassin）",
@@ -229,6 +241,7 @@
   },
   {
     "id": "ruud-van-nistelrooy",
+    "wiki_title": "Ruud_van_Nistelrooy",
     "name_zh": "雲尼斯達萊",
     "name_en": "Ruud van Nistelrooy",
     "nickname": "小禁區之王（Ruud）",
@@ -248,6 +261,7 @@
   },
   {
     "id": "rio-ferdinand",
+    "wiki_title": "Rio_Ferdinand",
     "name_zh": "里奧·費迪南",
     "name_en": "Rio Ferdinand",
     "nickname": "優雅後防統帥",
@@ -267,6 +281,7 @@
   },
   {
     "id": "edwin-van-der-sar",
+    "wiki_title": "Edwin_van_der_Sar",
     "name_zh": "雲達沙",
     "name_en": "Edwin van der Sar",
     "nickname": "荷蘭長臂猿／定海神針",
@@ -286,6 +301,7 @@
   },
   {
     "id": "denis-irwin",
+    "wiki_title": "Denis_Irwin",
     "name_zh": "丹尼斯·艾榮",
     "name_en": "Denis Irwin",
     "nickname": "Mr. Dependable（最可靠先生）",
@@ -305,6 +321,7 @@
   },
   {
     "id": "patrice-evra",
+    "wiki_title": "Patrice_Evra",
     "name_zh": "艾華",
     "name_en": "Patrice Evra",
     "nickname": "I Love This Game 先生",
@@ -324,6 +341,7 @@
   },
   {
     "id": "denis-law",
+    "wiki_title": "Denis_Law",
     "name_zh": "丹尼斯·羅",
     "name_en": "Denis Law",
     "nickname": "史卓福看台之王（The King）",
@@ -343,6 +361,7 @@
   },
   {
     "id": "bryan-robson",
+    "wiki_title": "Bryan_Robson",
     "name_zh": "白賴仁·笠臣",
     "name_en": "Bryan Robson",
     "nickname": "神奇隊長（Captain Marvel）",
@@ -362,6 +381,7 @@
   },
   {
     "id": "andy-cole",
+    "wiki_title": "Andy_Cole",
     "name_zh": "安迪·高爾",
     "name_en": "Andy Cole",
     "nickname": "高爾王（Cole the Goal）",
@@ -381,6 +401,7 @@
   },
   {
     "id": "dwight-yorke",
+    "wiki_title": "Dwight_Yorke",
     "name_zh": "約基",
     "name_en": "Dwight Yorke",
     "nickname": "微笑殺手（The Smiling Assassin）",
@@ -400,6 +421,7 @@
   },
   {
     "id": "michael-carrick",
+    "wiki_title": "Michael_Carrick",
     "name_zh": "米高·卡域克",
     "name_en": "Michael Carrick",
     "nickname": "中場節拍器",
@@ -419,6 +441,7 @@
   },
   {
     "id": "robin-van-persie",
+    "wiki_title": "Robin_van_Persie",
     "name_zh": "雲佩斯",
     "name_en": "Robin van Persie",
     "nickname": "飛翔的荷蘭人（RVP）",
@@ -438,6 +461,7 @@
   },
   {
     "id": "juan-mata",
+    "wiki_title": "Juan_Mata",
     "name_zh": "馬達",
     "name_en": "Juan Mata",
     "nickname": "小馬達／魔術師（El Mago）",

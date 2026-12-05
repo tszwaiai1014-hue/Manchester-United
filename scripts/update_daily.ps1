@@ -372,13 +372,34 @@ function Fetch-EspnStandingsAndFixtures() {
     }
 }
 
+function Fetch-LegendImage($LegendObj) {
+    $wikiTitle = if ($LegendObj.wiki_title) { [string]$LegendObj.wiki_title } else { ([string]$LegendObj.name_en -replace "^Sir\s+", "").Trim() -replace "\s+", "_" }
+    if ($wikiTitle) {
+        try {
+            $q = [System.Uri]::EscapeDataString($wikiTitle)
+            $apiUrl = "https://en.wikipedia.org/w/api.php?action=query&titles=$q&prop=pageimages&pithumbsize=900&format=json&redirects=1"
+            $resp = Invoke-RestMethod -Uri $apiUrl -TimeoutSec 10 -Headers @{ "User-Agent" = "RedDevilsDaily/1.0 (https://github.com/)" }
+            foreach ($prop in $resp.query.pages.PSObject.Properties) {
+                $thumb = $prop.Value.thumbnail.source
+                if ($thumb -and $thumb -match "^https?://") { return $thumb }
+            }
+        } catch {}
+    }
+    if ($LegendObj.image) { return $LegendObj.image }
+    return "assets/cover-legend.jpg"
+}
+
 function Select-LegendOfDay([string]$EditionDate, $ArchiveList) {
     $legends = (Read-Utf8 $LegendsPath) | ConvertFrom-Json
     $usedIds = @($ArchiveList | Where-Object { $_.date -ne $EditionDate -and $_.legend_id } | ForEach-Object { $_.legend_id })
     $available = @($legends | Where-Object { $_.id -notin $usedIds })
     if ($available.Count -eq 0) { $available = @($legends) }
     $seed = [Math]::Abs($EditionDate.GetHashCode())
-    return $available[$seed % $available.Count]
+    $chosen = $available[$seed % $available.Count]
+    $imgUrl = Fetch-LegendImage $chosen
+    if ($chosen.PSObject.Properties["image"]) { $chosen.image = $imgUrl }
+    else { $chosen | Add-Member -NotePropertyName "image" -NotePropertyValue $imgUrl }
+    return $chosen
 }
 
 function Build-CuratorPrompt([string]$EditionDate, $RawNews, $RawPundits) {

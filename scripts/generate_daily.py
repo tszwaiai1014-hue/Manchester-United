@@ -406,11 +406,31 @@ def curate_with_gemini(
     return CuratedEdition.model_validate_json(interaction.output_text).model_dump()
 
 
+def fetch_legend_image(legend: dict[str, Any]) -> str:
+    wiki_title = legend.get("wiki_title") or re.sub(r"^Sir\s+", "", legend.get("name_en", ""), flags=re.I).strip().replace(" ", "_")
+    if not wiki_title:
+        return legend.get("image") or "assets/cover-legend.jpg"
+    try:
+        q = urllib.parse.quote(wiki_title)
+        api_url = f"https://en.wikipedia.org/w/api.php?action=query&titles={q}&prop=pageimages&pithumbsize=900&format=json&redirects=1"
+        data = json.loads(http_get_text(api_url, timeout=10))
+        pages = data.get("query", {}).get("pages", {})
+        for page in pages.values():
+            thumb = page.get("thumbnail", {}).get("source")
+            if thumb and thumb.startswith("http"):
+                return thumb
+    except Exception as exc:
+        print(f"[警告] 無法抓取名宿 {wiki_title} 圖片: {exc}")
+    return legend.get("image") or "assets/cover-legend.jpg"
+
+
 def select_legend(edition_date: str, archives: list[dict[str, Any]]) -> dict[str, Any]:
     legends = json.loads(LEGENDS_PATH.read_text(encoding="utf-8"))
     used = {a.get("legend_id") for a in archives if a.get("date") != edition_date and a.get("legend_id")}
     pool = [lg for lg in legends if lg["id"] not in used] or legends
-    return pool[sum(ord(ch) for ch in edition_date) % len(pool)]
+    chosen = dict(pool[sum(ord(ch) for ch in edition_date) % len(pool)])
+    chosen["image"] = fetch_legend_image(chosen)
+    return chosen
 
 
 def update_archive_index(edition_date: str, headline: str, legend_id: str) -> list[dict[str, Any]]:
