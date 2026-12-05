@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0C10"/>
+      <stop offset="55%" stop-color="#171922"/>
+      <stop offset="100%" stop-color="#220A0C"/>
+    </linearGradient>
+    <radialGradient id="redGlow" cx="72%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#DA291C" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#DA291C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="goldGlow" cx="25%" cy="75%" r="45%">
+      <stop offset="0%" stop-color="#FBE122" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FBE122" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arrowRed" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DA291C" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#FF473A" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#redGlow)"/>
+  <rect width="1200" height="675" fill="url(#goldGlow)"/>
+
+  <!-- Subtle tactical grid -->
+  <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+    <line x1="120" y1="75" x2="1080" y2="75"/>
+    <line x1="120" y1="600" x2="1080" y2="600"/>
+    <line x1="120" y1="75" x2="120" y2="600"/>
+    <line x1="1080" y1="75" x2="1080" y2="600"/>
+    <line x1="600" y1="75" x2="600" y2="600" stroke-dasharray="6 6"/>
+    <circle cx="600" cy="337.5" r="95"/>
+    <circle cx="600" cy="337.5" r="4" fill="rgba(255,255,255,0.2)"/>
+    <!-- Left & Right penalty boxes -->
+    <rect x="120" y="190" width="165" height="295"/>
+    <rect x="120" y="255" width="60" height="165"/>
+    <rect x="915" y="190" width="165" height="295"/>
+    <rect x="1020" y="255" width="60" height="165"/>
+  </g>
+
+  <!-- Glowing tactical movement curves -->
+  <path d="M265 440 C 420 430, 500 280, 740 245" stroke="url(#arrowRed)" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <polygon points="754,243 734,234 738,255" fill="#FF473A"/>
+
+  <path d="M510 340 C 620 360, 720 420, 865 395" stroke="#FBE122" stroke-opacity="0.7" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/>
+  <polygon points="878,392 858,386 862,405" fill="#FBE122"/>
+
+  <path d="M460 190 C 600 140, 760 165, 920 225" stroke="#DA291C" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="932,230 912,232 919,213" fill="#DA291C"/>
+
+  <!-- Player tactical nodes -->
+  <g>
+    <circle cx="265" cy="440" r="14" fill="#DA291C" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="460" cy="190" r="14" fill="#DA291C" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="510" cy="340" r="16" fill="#DA291C" stroke="#FBE122" stroke-width="3"/>
+    <circle cx="745" cy="245" r="14" fill="#1C1F26" stroke="#FF473A" stroke-width="3"/>
+    <circle cx="875" cy="393" r="14" fill="#1C1F26" stroke="#FBE122" stroke-width="3"/>
+    <circle cx="930" cy="230" r="13" fill="#1C1F26" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="2.5"/>
+  </g>
+
+  <!-- Broadcast waveform accent -->
+  <g transform="translate(150, 505)" opacity="0.85">
+    <rect x="0" y="24" width="6" height="22" rx="3" fill="#DA291C"/>
+    <rect x="14" y="10" width="6" height="36" rx="3" fill="#DA291C"/>
+    <rect x="28" y="0" width="6" height="46" rx="3" fill="#FBE122"/>
+    <rect x="42" y="15" width="6" height="31" rx="3" fill="#DA291C"/>
+    <rect x="56" y="6" width="6" height="40" rx="3" fill="#FF473A"/>
+    <rect x="70" y="20" width="6" height="26" rx="3" fill="#DA291C"/>
+    <rect x="84" y="12" width="6" height="34" rx="3" fill="#FBE122"/>
+    <rect x="98" y="26" width="6" height="20" rx="3" fill="#DA291C"/>
+  </g>
+
+  <!-- Corner studio brackets -->
+  <g stroke="#DA291C" stroke-width="3" stroke-opacity="0.65">
+    <path d="M55 90 L55 50 L95 50"/>
+    <path d="M1145 90 L1145 50 L1105 50"/>
+    <path d="M55 585 L55 625 L95 625"/>
+    <path d="M1145 585 L1145 625 L1105 625"/>
+  </g>
+</svg>

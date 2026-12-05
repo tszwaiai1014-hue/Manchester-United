@@ -1,0 +1,103 @@
+name: Red Devils Daily — 每日自動更新與發布 GitHub Pages
+
+on:
+  # 每天 UTC 00:00 = 香港時間 08:00 自動執行
+  schedule:
+    - cron: "0 0 * * *"
+  # 支援在 GitHub Actions 頁面一鍵手動立即更新
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "選填：指定出刊日期 (YYYY-MM-DD)，留空則自動使用今日香港日期"
+        required: false
+        default: ""
+  # 當你推送程式碼或首發網頁到 main 分支時，自動發布到 GitHub Pages
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-red-devils-daily"
+  cancel-in-progress: false
+
+jobs:
+  update_news:
+    name: 抓取曼聯新聞並生成當日日報
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Hong_Kong
+      AI_BASE_URL: ${{ vars.AI_BASE_URL || 'https://openrouter.ai/api/v1' }}
+      AI_MODEL: ${{ vars.AI_MODEL || 'openrouter/free' }}
+      AI_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      ENABLE_FREE_TRANSLATE: "true"
+    steps:
+      - name: 檢出專案程式碼
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 設定 Python 環境
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 執行每日新聞抓取與 HTML 生成
+        run: |
+          if [ -n "${{ github.event.inputs.date }}" ]; then
+            python3 scripts/generate_daily.py --date "${{ github.event.inputs.date }}"
+          else
+            python3 scripts/generate_daily.py
+          fi
+
+      - name: 將今日存檔與最新首頁提交回倉庫
+        run: |
+          git config user.name "Red Devils Daily Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html archive/ data/
+          if git diff --cached --quiet; then
+            echo "今日內容無變動，略過提交。"
+          else
+            TODAY=$(date +%Y-%m-%d)
+            git commit -m "chore(daily): 更新紅魔日報 ${TODAY}"
+            git push
+          fi
+
+  deploy_pages:
+    name: 發布靜態網頁至 GitHub Pages
+    needs: [update_news]
+    if: always() && (needs.update_news.result == 'success' || needs.update_news.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 檢出最新程式碼
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 打包公開靜態檔案（僅含網頁與圖片，排除私密設定）
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp .nojekyll _site/
+          cp -r assets _site/assets
+          cp -r archive _site/archive
+
+      - name: 設定 GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: 上傳網站成品
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

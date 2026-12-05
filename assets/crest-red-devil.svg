@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="shieldGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EF3E30"/>
+      <stop offset="100%" stop-color="#A8140C"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 4 L54 12 V31 C54 45.5 44.5 55.5 32 60 C19.5 55.5 10 45.5 10 31 V12 L32 4 Z" fill="url(#shieldGrad)" stroke="#FBE122" stroke-width="2.5"/>
+  <!-- Minimalist trident motif -->
+  <path d="M32 16 V46 M32 28 C25 28 22 24 22 18 M32 28 C39 28 42 24 42 18" stroke="#FBE122" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="32,12 28.5,18 35.5,18" fill="#FBE122"/>
+  <polygon points="22,14 19,19.5 25,19.5" fill="#FBE122"/>
+  <polygon points="42,14 39,19.5 45,19.5" fill="#FBE122"/>
+</svg>

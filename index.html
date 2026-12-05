@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>紅魔日報 Red Devils Daily — 2026-12-05 曼聯每日新聞與名宿精選</title>
+  <link rel="icon" type="image/svg+xml" href="assets/crest-red-devil.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #DA291C;
+      --red-bright: #F03E32;
+      --red-dark: #9B160C;
+      --red-soft: rgba(218, 41, 28, 0.14);
+      --gold: #FBE122;
+      --gold-muted: #D9B716;
+      --gold-soft: rgba(251, 225, 34, 0.12);
+
+      --bg: #0B0C0F;
+      --bg-elev: #12141A;
+      --card: #161921;
+      --card-hover: #1D212C;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F4F5F7;
+      --text-secondary: #B4BCC8;
+      --text-muted: #7F8796;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      --header-bg: rgba(11, 12, 15, 0.88);
+      --legend-bg: linear-gradient(135deg, #17130E 0%, #141218 45%, #1D0B0C 100%);
+      --legend-border: rgba(251, 225, 34, 0.34);
+    }
+
+    html[data-theme="light"] {
+      --red: #C71F16;
+      --red-bright: #DA291C;
+      --red-dark: #8E1109;
+      --red-soft: rgba(199, 31, 22, 0.1);
+      --gold: #B8860B;
+      --gold-muted: #9A7009;
+      --gold-soft: rgba(184, 134, 11, 0.12);
+
+      --bg: #F5F3EE;
+      --bg-elev: #ECE8E0;
+      --card: #FFFFFF;
+      --card-hover: #FAF9F6;
+      --border: rgba(17, 20, 26, 0.09);
+      --border-strong: rgba(17, 20, 26, 0.18);
+      --text: #15171C;
+      --text-secondary: #434A57;
+      --text-muted: #6C7484;
+      --shadow: 0 10px 28px rgba(17, 20, 26, 0.08);
+      --header-bg: rgba(245, 243, 238, 0.92);
+      --legend-bg: linear-gradient(135deg, #FFFBF0 0%, #FFFFFF 50%, #FFF4F2 100%);
+      --legend-border: rgba(184, 134, 11, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .display-font {
+      font-family: "Barlow Condensed", "Noto Sans TC", sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Top Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-accent-bar {
+      height: 3px;
+      background: linear-gradient(90deg, var(--red-dark), var(--red), var(--gold), var(--red), var(--red-dark));
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 8px rgba(218, 41, 28, 0.35));
+    }
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-title .en {
+      font-family: "Barlow Condensed", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--red-bright);
+    }
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--red-soft);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .archive-picker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 0.84rem;
+    }
+    .archive-picker label {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+    .archive-picker select {
+      background: transparent;
+      color: var(--text);
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .archive-picker select option {
+      background: var(--card);
+      color: var(--text);
+    }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .icon-btn:hover {
+      border-color: var(--red);
+      color: var(--red-bright);
+    }
+
+    /* Status Ticker */
+    .ticker-bar {
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .ticker-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 9px 0;
+      flex-wrap: wrap;
+    }
+    .ticker-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.73rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+    .ticker-stat {
+      color: var(--text-secondary);
+    }
+    .ticker-stat strong {
+      color: var(--text);
+    }
+    .source-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .source-chip {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      background: var(--card);
+    }
+
+    /* Main Content Spacing */
+    main {
+      padding: 26px 0 60px;
+    }
+
+    /* Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 22px;
+      margin-bottom: 34px;
+      align-items: stretch;
+    }
+    .hero-feature {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .hero-media {
+      position: relative;
+      min-height: 360px;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: #0d0e12;
+    }
+    .hero-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .hero-feature:hover .hero-media img {
+      transform: scale(1.03);
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11,12,15,0.12) 0%, rgba(11,12,15,0.55) 45%, rgba(11,12,15,0.96) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 26px 28px 24px;
+      color: #F6F7F9;
+      width: 100%;
+    }
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .badge-red {
+      background: var(--red);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+    .badge-glass {
+      background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(8px);
+      color: #F4F5F7;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .hero-title {
+      font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      color: #FFFFFF;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.5);
+    }
+    .hero-summary {
+      font-size: 0.96rem;
+      color: rgba(244, 245, 247, 0.88);
+      margin-bottom: 16px;
+      max-width: 66ch;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 9px 16px;
+      border-radius: 10px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover {
+      background: var(--red-bright);
+      transform: translateY(-1px);
+    }
+    .hero-en-ref {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.68);
+      font-style: italic;
+    }
+
+    .editor-brief {
+      padding: 16px 24px;
+      background: var(--bg-elev);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .editor-tag {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(251, 225, 34, 0.28);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-top: 2px;
+    }
+    .editor-brief p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Matchday Spotlight Card */
+    .match-spotlight {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .card-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--red-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .status-tag {
+      font-size: 0.72rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: var(--red-soft);
+      color: var(--red-bright);
+      border: 1px solid rgba(218, 41, 28, 0.35);
+    }
+    .fixture-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .fixture-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .fixture-teams {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .team-name {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .team-name.utd {
+      color: var(--red-bright);
+    }
+    .score-pill {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      min-width: 78px;
+    }
+    .fixture-note {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      background: var(--red-soft);
+      border-left: 3px solid var(--red);
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 8px;
+    }
+
+    details.lineup-box {
+      margin-top: 10px;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+    details.lineup-box summary {
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold);
+      user-select: none;
+    }
+    .lineup-content {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .lineup-content strong { color: var(--text); }
+
+    .last-result-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.86rem;
+    }
+    .last-result-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: block;
+    }
+    .form-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+    }
+    .form-strip-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .form-pills {
+      display: flex;
+      gap: 6px;
+    }
+    .form-pill {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: help;
+      color: #fff;
+    }
+    .form-W { background: #16A34A; }
+    .form-D { background: #CA8A04; }
+    .form-L { background: #DC2626; }
+
+    /* Two-column editorial grid */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.72fr 1fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 42px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+      position: relative;
+    }
+    .section-head::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 72px;
+      height: 2px;
+      background: var(--red);
+    }
+    .section-title {
+      font-size: 1.38rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title .en-sub {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .filter-tabs {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover {
+      border-color: var(--red);
+      color: var(--text);
+    }
+    .filter-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+    .search-input {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      width: 210px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus {
+      border-color: var(--red);
+    }
+
+    /* News Card Grid */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 38px;
+    }
+    .news-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .news-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(218, 41, 28, 0.45);
+      box-shadow: var(--shadow);
+    }
+    .news-thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #121318;
+    }
+    .news-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .news-card:hover .news-thumb {
+      transform: scale(1.04);
+    }
+    .cat-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(11, 12, 15, 0.84);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(6px);
+    }
+    .cat-pill.cat-x {
+      background: rgba(0, 0, 0, 0.9);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .cat-pill.cat-transfer {
+      background: rgba(218, 41, 28, 0.92);
+      border-color: transparent;
+    }
+    .news-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 9px;
+    }
+    .news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .source-badge {
+      font-weight: 700;
+      color: var(--red-bright);
+    }
+    .news-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .news-summary {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      flex: 1;
+    }
+    .news-en-title {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      border-left: 2px solid var(--border-strong);
+      padding-left: 8px;
+      line-height: 1.4;
+    }
+    .news-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .read-link {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--red-bright);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .read-link:hover { text-decoration: underline; }
+
+    /* Pundits & Tactics Section */
+    .pundits-banner {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 148px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      padding: 18px 22px;
+    }
+    .pundits-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .pundits-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(11,12,15,0.92) 0%, rgba(11,12,15,0.45) 70%, rgba(11,12,15,0.2) 100%);
+    }
+    .pundits-banner-text {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+    }
+    .pundits-banner-text h3 {
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+    .pundits-banner-text p {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .pundit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .pundit-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+      transition: border-color 0.2s;
+    }
+    .pundit-card:hover {
+      border-color: rgba(218, 41, 28, 0.45);
+    }
+    .pundit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .pundit-person {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pundit-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff;
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(251, 225, 34, 0.4);
+    }
+    .pundit-name {
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+    .pundit-outlet {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .topic-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      color: var(--red-bright);
+    }
+    .pundit-quote {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      border-left: 3px solid var(--red);
+      padding: 8px 14px;
+      margin-bottom: 10px;
+      background: var(--bg-elev);
+      border-radius: 0 10px 10px 0;
+    }
+    .pundit-analysis {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    /* Sidebar Widgets */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      position: sticky;
+      top: 86px;
+    }
+    .widget {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .widget-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .widget-title a {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--red-bright);
+    }
+
+    /* Upcoming fixtures list */
+    .fixture-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .fixture-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-size: 0.85rem;
+    }
+    .fixture-opp {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .venue-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .venue-H { background: var(--red); color: #fff; }
+    .venue-A { background: var(--border-strong); color: var(--text); }
+    .fixture-date {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Standings Table */
+    .standings-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    .standings-table th {
+      text-align: left;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 6px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .standings-table th.num,
+    .standings-table td.num {
+      text-align: center;
+    }
+    .standings-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .standings-table tr.utd-row {
+      background: var(--red-soft);
+      font-weight: 800;
+    }
+    .standings-table tr.utd-row td {
+      color: var(--text);
+      border-top: 1px solid rgba(218, 41, 28, 0.45);
+      border-bottom: 1px solid rgba(218, 41, 28, 0.45);
+    }
+    .standings-table tr.utd-row td.pos {
+      color: var(--red-bright);
+    }
+    .standings-table tr.divider-row td {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      padding: 5px;
+      letter-spacing: 0.2em;
+    }
+    .zone-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .zone-ucl { background: #22C55E; }
+    .zone-rel { background: #EF4444; }
+    .table-footnote {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Source Portal Grid */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .portal-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .portal-btn:hover {
+      border-color: var(--red);
+      color: var(--red-bright);
+      transform: translateY(-1px);
+    }
+
+    /* Legend of the Day Showcase */
+    .legend-section {
+      background: var(--legend-bg);
+      border: 1px solid var(--legend-border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .legend-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .legend-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .legend-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .legend-art-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--legend-border);
+      aspect-ratio: 4 / 3;
+      background: #141218;
+    }
+    .legend-art-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .shirt-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(11, 12, 15, 0.88);
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      padding: 2px 12px;
+      border-radius: 10px;
+      line-height: 1.15;
+    }
+    .legend-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .stat-box.full {
+      grid-column: span 2;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .stat-value {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .legend-name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .legend-name-zh {
+      font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .legend-name-en {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+    .legend-nickname {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--red-bright);
+      margin-bottom: 14px;
+    }
+    .legend-bio {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+    .legend-quote {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--text);
+      padding: 12px 16px;
+      border-left: 3px solid var(--gold);
+      background: var(--gold-soft);
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 20px;
+    }
+    .facts-heading {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .facts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      list-style: none;
+    }
+    .facts-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .fact-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #111;
+      font-weight: 900;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* Archive Footer Strip */
+    .archive-strip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+    .archive-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .archive-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .archive-chip {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .archive-chip:hover {
+      border-color: var(--red);
+      color: var(--red-bright);
+    }
+    .archive-chip.current {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 1060px) {
+      .hero-grid,
+      .content-grid,
+      .legend-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+    }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .news-grid { grid-template-columns: 1fr; }
+      .hero-media { min-height: 320px; }
+      .legend-section { padding: 20px; }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-accent-bar"></div>
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/crest-red-devil.svg" alt="Red Devils Daily Crest" />
+        <div>
+          <div class="brand-title">
+            <span>紅魔日報</span>
+            <span class="en">Red Devils Daily</span>
+          </div>
+          <div class="brand-sub" id="headerSubtitle">曼聯每日新聞・賽程積分・評論分析・名宿專欄</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="主要導覽">
+        <a href="#news">頭條與轉會</a>
+        <a href="#pundits">評論員分析</a>
+        <a href="#match-centre">賽程與積分</a>
+        <a href="#legend">每日名宿</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="archive-picker">
+          <label for="archiveSelect">歷史日報</label>
+          <select id="archiveSelect" aria-label="選擇歷史日報日期"></select>
+        </div>
+        <button class="icon-btn" id="themeToggle" type="button" title="切換深色或淺色主題">
+          <span id="themeIcon">☀️</span>
+          <span id="themeText">淺色</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker-bar">
+    <div class="container ticker-inner">
+      <div class="ticker-left">
+        <span class="live-pill"><span class="live-dot"></span><span id="editionDateBadge">2026-12-05</span></span>
+        <span class="ticker-stat" id="tickerLeague"></span>
+        <span class="ticker-stat" id="tickerNext"></span>
+      </div>
+      <div class="source-chips">
+        <span class="source-chip">LiveScore</span>
+        <span class="source-chip">Goal.com</span>
+        <span class="source-chip">Google News</span>
+        <span class="source-chip">X 名記</span>
+        <span class="source-chip">BBC / Sky / Athletic</span>
+        <span class="source-chip" id="aiModeChip">AI 整理</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Hero + Matchday Spotlight -->
+    <section class="hero-grid" aria-label="頭條焦點與賽事中心">
+      <article class="hero-feature">
+        <div class="hero-media">
+          <img id="heroImg" src="assets/hero-old-trafford.jpg" alt="曼聯焦點頭條配圖" />
+          <div class="hero-scrim"></div>
+          <div class="hero-content">
+            <div class="hero-badges">
+              <span class="badge-red" id="heroBadge">今日頭條</span>
+              <span class="badge-glass" id="heroSource"></span>
+              <span class="badge-glass" id="heroTime"></span>
+            </div>
+            <h1 class="hero-title" id="heroTitle"></h1>
+            <p class="hero-summary" id="heroSummary"></p>
+            <div class="hero-actions">
+              <a id="heroLink" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">閱讀原文報導 ↗</a>
+              <span class="hero-en-ref" id="heroEnTitle"></span>
+            </div>
+          </div>
+        </div>
+        <div class="editor-brief">
+          <span class="editor-tag">總編導語</span>
+          <p id="editorBrief"></p>
+        </div>
+      </article>
+
+      <aside class="match-spotlight" id="match-centre">
+        <div>
+          <div class="card-kicker">
+            <span>焦點賽事中心 · MATCH CENTRE</span>
+            <span class="status-tag" id="matchStatusTag"></span>
+          </div>
+          <div class="fixture-box" style="margin-top: 12px;">
+            <div class="fixture-meta" id="featuredMatchMeta"></div>
+            <div class="fixture-teams">
+              <div class="team-name" id="featuredHome"></div>
+              <div class="score-pill" id="featuredScore"></div>
+              <div class="team-name" id="featuredAway"></div>
+            </div>
+            <div class="fixture-note" id="featuredMatchNote" style="display:none;"></div>
+            <details class="lineup-box" id="lineupBox" style="display:none;">
+              <summary>📋 查看已公佈雙方正選 11 人名單</summary>
+              <div class="lineup-content" id="lineupContent"></div>
+            </details>
+          </div>
+        </div>
+
+        <div>
+          <div class="last-result-row">
+            <div>
+              <span class="last-result-label" id="lastMatchDate">上一場聯賽戰果</span>
+              <strong id="lastMatchText"></strong>
+            </div>
+            <a class="read-link" href="https://www.livescore.com/en/football/team/manchester-united/3002/overview/" target="_blank" rel="noopener noreferrer">LiveScore ↗</a>
+          </div>
+          <div class="form-strip" style="margin-top: 12px;">
+            <span class="form-strip-label">英超近 5 場走勢</span>
+            <div class="form-pills" id="formPills"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Main 2-Column Section -->
+    <div class="content-grid">
+      <div>
+        <!-- News & Transfers -->
+        <section id="news" aria-label="頭條新聞與轉會動態">
+          <div class="section-head">
+            <h2 class="section-title">頭條新聞與轉會動態 <span class="en-sub">News &amp; Transfers</span></h2>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-tabs" id="filterTabs">
+              <button class="filter-btn active" data-cat="all" type="button">全部報導</button>
+              <button class="filter-btn" data-cat="headline" type="button">重磅頭條</button>
+              <button class="filter-btn" data-cat="transfer" type="button">轉會與球會</button>
+              <button class="filter-btn" data-cat="x" type="button">X 名記動態</button>
+            </div>
+            <input class="search-input" id="newsSearch" type="search" placeholder="搜尋關鍵字（如 Pochettino）..." />
+          </div>
+
+          <div class="news-grid" id="newsGrid"></div>
+        </section>
+
+        <!-- Pundits & Tactics -->
+        <section id="pundits" aria-label="評論員與戰術分析精選">
+          <div class="section-head">
+            <h2 class="section-title">評論員與戰術分析精選 <span class="en-sub">Pundits &amp; Tactics</span></h2>
+          </div>
+
+          <div class="pundits-banner">
+            <img src="assets/cover-pundits.svg" alt="戰術與評論員視角" />
+            <div class="pundits-banner-text">
+              <h3>名宿交鋒・媒體深度剖析</h3>
+              <p>彙整 Sky Sports、The Overlap、The Athletic、Goal.com 及各方球評對曼聯的最新尖銳觀點</p>
+            </div>
+          </div>
+
+          <div class="pundit-list" id="punditList"></div>
+        </section>
+      </div>
+
+      <!-- Sticky Sidebar -->
+      <aside class="sidebar" aria-label="賽程與英超積分榜">
+        <div class="widget">
+          <div class="widget-title">
+            <span>📅 未來賽程表</span>
+            <a href="https://www.livescore.com/en/football/team/manchester-united/3002/fixtures/" target="_blank" rel="noopener noreferrer">完整賽程 ↗</a>
+          </div>
+          <div class="fixture-list" id="upcomingList"></div>
+        </div>
+
+        <div class="widget">
+          <div class="widget-title">
+            <span>🏆 英超積分榜焦點</span>
+            <a href="https://www.premierleague.com/tables" target="_blank" rel="noopener noreferrer">官方全表 ↗</a>
+          </div>
+          <table class="standings-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>球隊</th>
+                <th class="num">賽</th>
+                <th class="num">得失</th>
+                <th class="num">分</th>
+              </tr>
+            </thead>
+            <tbody id="standingsBody"></tbody>
+          </table>
+          <div class="table-footnote">
+            <span><span class="zone-dot zone-ucl"></span>歐聯區　<span class="zone-dot zone-rel"></span>降班區</span>
+            <span id="standingsUpdated"></span>
+          </div>
+        </div>
+
+        <div class="widget">
+          <div class="widget-title">
+            <span>🔗 曼聯官方與媒體直達</span>
+          </div>
+          <div class="portal-grid">
+            <a class="portal-btn" href="https://www.livescore.com/en/football/team/manchester-united/3002/overview/" target="_blank" rel="noopener noreferrer"><span>LiveScore</span><span>↗</span></a>
+            <a class="portal-btn" href="https://www.goal.com/en/team/manchester-united/c6bf7r1uz0dorxdmhbfunac0j" target="_blank" rel="noopener noreferrer"><span>Goal.com</span><span>↗</span></a>
+            <a class="portal-btn" href="https://www.skysports.com/manchester-united" target="_blank" rel="noopener noreferrer"><span>Sky Sports</span><span>↗</span></a>
+            <a class="portal-btn" href="https://www.bbc.com/sport/football/teams/manchester-united" target="_blank" rel="noopener noreferrer"><span>BBC Sport</span><span>↗</span></a>
+            <a class="portal-btn" href="https://news.google.com/search?q=Manchester+United" target="_blank" rel="noopener noreferrer"><span>Google News</span><span>↗</span></a>
+            <a class="portal-btn" href="https://x.com/search?q=%22Manchester%20United%22%20OR%20%23MUFC&f=live" target="_blank" rel="noopener noreferrer"><span>X.com 即時</span><span>↗</span></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Legend of the Day Showcase -->
+    <section class="legend-section" id="legend" aria-label="每日昔日曼聯球員簡述和趣事">
+      <div class="legend-eyebrow">★ 每日昔日紅魔名宿專欄 · RED DEVILS HALL OF FAME</div>
+      <div class="legend-grid">
+        <div class="legend-visual">
+          <div class="legend-art-wrap">
+            <img id="legendImg" src="assets/cover-legend.jpg" alt="昔日曼聯傳奇球員配圖" />
+            <div class="shirt-badge" id="legendShirt">#7</div>
+          </div>
+          <div class="legend-stats">
+            <div class="stat-box">
+              <div class="stat-label">紅魔效力年份</div>
+              <div class="stat-value" id="legendEra"></div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">場上位置</div>
+              <div class="stat-value" id="legendPos"></div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">正式上陣</div>
+              <div class="stat-value" id="legendApps"></div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">紅魔入球</div>
+              <div class="stat-value" id="legendGoals"></div>
+            </div>
+            <div class="stat-box full">
+              <div class="stat-label">主要榮譽</div>
+              <div class="stat-value" id="legendHonours"></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="legend-name-row">
+            <h2 class="legend-name-zh" id="legendNameZh"></h2>
+            <span class="legend-name-en" id="legendNameEn"></span>
+          </div>
+          <div class="legend-nickname" id="legendNickname"></div>
+          <p class="legend-bio" id="legendBio"></p>
+          <blockquote class="legend-quote" id="legendQuote"></blockquote>
+          <div class="facts-heading">💡 紅魔趣事與鮮為人知的秘聞</div>
+          <ul class="facts-list" id="legendFacts"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Archive Strip -->
+    <section class="archive-strip" aria-label="歷史日報存檔">
+      <div class="archive-strip-head">
+        <strong>📚 歷史日報存檔（點選切換過往每一期）</strong>
+        <span style="font-size: 0.78rem; color: var(--text-muted);" id="archiveCount"></span>
+      </div>
+      <div class="archive-chips" id="archiveChips"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>紅魔日報 Red Devils Daily</strong> — 每日曼聯新聞、賽程與名宿精選自動化網頁系統<br />
+        出刊日期：<span id="footerDate"></span> ｜ 產生時間：<span id="footerGenTime"></span>
+      </div>
+      <div style="text-align: right;">
+        所有新聞與圖片版權均屬原發布媒體及作者所有，本頁僅作個人資訊彙整與翻譯摘要用途。<br />
+        來源涵蓋 LiveScore、Goal.com、Google News、X 記者動態、BBC Sport、Sky Sports、The Guardian 與 The Athletic。
+      </div>
+    </div>
+  </footer>
+
+  <script id="edition-data" type="application/json">{"date":"2026-12-05","date_display":"2026 年 12 月 5 日（星期六）","generated_at":"2026-12-05 23:25:00","ai_mode":"AI 繁中精選編譯（首發特刊）","editor_brief":"奧脫福迎來充滿火藥味與戲劇性的十二月週末！曼聯今日主場對高雲地利原定香港時間晚上 11 時開波，惟大批抗議球迷封鎖卡靈頓訓練基地大門阻擋隊巴出發，賽事被迫延遲。與此同時，管理層剛經歷 Jason Wilcox 離任與 Christopher Vivell 續約的劇震，普捷天奴亦公開施壓要求一月引援話語權——紅魔在英超 11 場不勝跌落第 19 位的低谷下，今仗非勝不可。","hero":{"badge":"突發頭條 · MATCHDAY","source":"The Guardian / Manchester Evening News","published":"2026-12-05","title_zh":"卡靈頓基地遭抗議球迷封鎖阻隊巴出發！曼聯主場對高雲地利被迫延遲開賽","summary_zh":"大批不滿球會現況的曼聯球迷於賽前聚集並封鎖卡靈頓訓練基地出口，導致球隊大巴無法按原定時間前往奧脫福。領隊普捷天奴及球會高層一度到場與示威者對話，大曼徹斯特警方亦到場維持秩序；雖然雙方已公佈正選 11 人名單，但開賽時間須押後另行公佈。","title_en":"Manchester United vs Coventry City delayed after protesting fans blockade Carrington gates","url":"https://www.theguardian.com/football/manchester-united","image":"assets/hero-old-trafford.jpg"},"featured_match":{"competition":"英超聯賽 · 第 14 輪","date":"2026-12-05（原定 23:00 HKT）","venue":"Old Trafford 奧脫福球場","home":"曼聯 Man Utd","away":"高雲地利 Coventry City","score":"延遲開賽","status":"開賽延遲","note":"因卡靈頓基地門外球迷示威阻擋隊巴出發，賽事延遲開球；紅魔正背負聯賽 11 場不勝壓力迎戰林柏特執教的高雲地利。","lineups":{"utd":"Lammens；達洛治 (Dalot)、約羅 (Yoro)、麥佳亞 (Maguire)、梳爾 (Shaw)；安德烈·山度士 (Andrey Santos)、泰利文斯 (Tielemans)、般奴·費南迪斯 (Bruno Fernandes)；蒙特 (Mount)、古亞 (Matheus Cunha)、麥比奧莫 (Bryan Mbeumo)","opponent":"Rushworth；van Ewijk、Bobby Thomas、Pinnock、Mfuni；Torp、Grimes、Rudoni；坂元達裕 (Sakamoto)、Gboho、Thomas-Asante"}},"last_result":{"date":"2026-12-02 · 英超","summary":"紐卡素 2 – 1 曼聯（作客聖占士公園落敗）"},"recent_form":[{"result":"L","detail":"2026-10-31：車路士 2–0 曼聯（負）"},{"result":"D","detail":"2026-11-08：曼聯 4–4 阿士東維拉（和）"},{"result":"L","detail":"2026-11-22：利物浦 4–0 曼聯（負）"},{"result":"L","detail":"2026-11-28：曼聯 0–4 賓福特（負）"},{"result":"L","detail":"2026-12-02：紐卡素 2–1 曼聯（負）"}],"news":[{"category":"headline","source":"Goal.com","published":"2026-12-04","title_zh":"作客不敵紐卡素跌落第 19 位！普捷天奴公開向高層施壓：一月轉會必須有話語權","summary_zh":"周中作客聖占士公園 1–2 不敵紐卡素後，領隊普捷天奴直言球隊必須在一月轉會窗獲得補強，並強調自己必須直接參與引援決策。不過他同時警告球員，若連場上最基本的防守與紀律都做不好，「就算簽下世界最佳球員也無法踢出表現」。","title_en":"Mauricio Pochettino demands prominent say in January transfer window amid Man Utd crisis","url":"https://www.goal.com/en/team/manchester-united/c6bf7r1uz0dorxdmhbfunac0j","image":"assets/cover-news.jpg"},{"category":"x","source":"X · David Ornstein \u0026 Laurie Whitwell","published":"2026-12-03","title_zh":"【X 獨家】奧恩斯坦與韋特維爾證實：足球總監 Jason Wilcox 雙方協議離任","summary_zh":"《The Athletic》兩大名記 David Ornstein 與 Laurie Whitwell 在 X 聯合爆出重磅消息，指曼聯足球總監 Jason Wilcox 已與球會達成協議離任。今季開局慘淡、夏季轉會窗操作備受質疑，加上早前辭退卡域克改聘普捷天奴，促使高層再度大洗牌；體能表現總監 Sam Erith 亦相繼離開。","title_en":"Exclusive: Jason Wilcox leaves Manchester United director of football role by mutual agreement","url":"https://x.com/search?q=Jason+Wilcox+Manchester+United+Ornstein\u0026f=live","image":"assets/hero-old-trafford.jpg"},{"category":"x","source":"X · Fabrizio Romano","published":"2026-12-04","title_zh":"【X 轉會動向】羅馬諾確認招募總監 Christopher Vivell 獲續約，將主導冬窗談判","summary_zh":"轉會權威 Fabrizio Romano 於 X 更新指出，儘管管理層劇烈變動，INEOS 仍對招募總監 Christopher Vivell 投下信任票並與其簽下新約。羅馬諾澄清 Vivell 續約與 Wilcox 離職並無直接關聯，曼聯計劃再物色新任體育總監，同時由普捷天奴與核心招募團隊緊密合作籌備一月引援。","title_en":"Fabrizio Romano: Christopher Vivell signs new Man Utd contract to lead January transfer prep","url":"https://x.com/search?q=Fabrizio+Romano+Manchester+United+Vivell\u0026f=live","image":"assets/cover-news.jpg"},{"category":"transfer","source":"Sky Sports Paper Talk","published":"2026-12-05","title_zh":"冬窗清洗名單浮現：傳曼聯準備放走最多三名邊緣球員以籌集引援資金","summary_zh":"根據《Sky Sports》早報轉會匯總，面對降班危機與財政公平限制，曼聯正準備迎接一個極為忙碌的一月轉會窗。球會打算精簡臃腫陣容，預計將有多達三名邊緣球員獲准離隊，為普捷天奴騰出薪金空間與資金引入急需的中後場即戰力。","title_en":"Paper Talk: Man Utd bracing for busy January with up to three fringe players tipped for exits","url":"https://www.skysports.com/manchester-united","image":"assets/cover-news.jpg"},{"category":"transfer","source":"Goal.com / 西班牙媒體","published":"2026-12-04","title_zh":"紅魔加強關注阿根廷超新星 Nico Paz，惟傳皇家馬德里對估值傳聞「一笑置之」","summary_zh":"外媒報導指曼聯招募部門對年輕攻擊中場 Nico Paz 興趣升溫，視其為重塑中場創造力的長遠目標。然而消息人士透露，掌握回購及轉售主動權的皇家馬德里對曼聯方面的初步估值傳聞感到好笑，紅魔若想在一月或明夏成事勢必面臨極高門檻。","title_en":"Man Utd intensify Nico Paz interest as Real Madrid left amused by early valuation links","url":"https://www.goal.com/en/team/manchester-united/c6bf7r1uz0dorxdmhbfunac0j","image":"assets/hero-old-trafford.jpg"},{"category":"headline","source":"LiveScore / BBC Sport","published":"2026-12-05","title_zh":"保級六分戰壓力山大！對陣林柏特高雲地利，般奴配搭古亞、麥比奧莫全力爭勝","summary_zh":"曼聯目前 13 戰僅得 1 勝 5 和 7 負積 8 分排在第 19 位，距離安全線第 17 位的葉士域治（12 分）已有 4 分差距。面對升班馬高雲地利，普捷天奴排出般奴·費南迪斯、蒙特、古亞與麥比奧莫的強攻組合，力求終結長達 11 輪的聯賽不勝頹勢。","title_en":"Pressure mounts on Pochettino as 19th-placed Man Utd face Frank Lampard\u0027s Coventry City","url":"https://www.livescore.com/en/football/team/manchester-united/3002/overview/","image":"assets/cover-news.jpg"}],"pundits":[{"pundit":"堅尼 Roy Keane","initials":"RK","outlet":"Sky Sports / The Overlap","published":"2026-12-03","tag":"直播室火爆交鋒","quote_zh":"我真想爆粗……難道十人應戰就從來沒球隊拿過好結果嗎？輸 0–4 竟然說『不算太差』，至少拿出點鬥志和質素吧！","analysis_zh":"在普捷天奴首秀作客晏菲路 0–4 慘敗利物浦（約羅早段領紅）後，加利·尼維利指十人應戰下比數本可能更糟，引爆堅尼在 Sky Sports 直播室怒火。堅尼直接質問舊隊友怎能將慘敗合理化，更強調過去多年領隊與班主已被罵遍，如今球員必須站出來為脆弱心理質素與輕易崩盤負責。","title_en":"Roy Keane erupts at Gary Neville on Sky Sports over accepting 4-0 Anfield defeat","url":"https://www.livescore.com/en/football/team/manchester-united/3002/overview/"},{"pundit":"加利·尼維利 Gary Neville","initials":"GN","outlet":"Sky Sports","published":"2026-12-03","tag":"防線紀律剖析","quote_zh":"曼聯這條防線的混亂程度，連我在英乙（League Two）都看不到如此荒謬的防守！","analysis_zh":"雖然在心態議題上與堅尼爆發爭執，但尼維利在評述曼聯整體防守結構時同樣毫不留情。他指出紅魔無論個人一對一對抗還是整體防線補位都支離破碎，近三場聯賽對利物浦、賓福特及紐卡素狂失 10 球，形容普捷天奴接手的是一個極度艱巨的重建工程。","title_en":"Gary Neville slams Man Utd defending: \u0027I don\u0027t see this in League Two\u0027","url":"https://www.skysports.com/manchester-united"},{"pundit":"Laurie Whitwell","initials":"LW","outlet":"The Athletic","published":"2026-12-04","tag":"高層與戰術觀察","quote_zh":"從解僱卡域克、請來普捷天奴，再到 Wilcox 離任與 Vivell 續約，曼聯正處於權力重組的十字路口。","analysis_zh":"跟隊記者韋特維爾分析指，短時間內連續更換主帥與足球總監，令球會在備戰關鍵的一月轉會窗時充滿變數。Vivell 獲續約代表 INEOS 希望穩住數據招募骨幹，但普捷天奴堅持要對一月收購掌握主導權，雙方能否迅速建立默契將直接決定紅魔今季能否成功護級。","title_en":"Inside Manchester United\u0027s boardroom upheaval ahead of a critical January window","url":"https://www.nytimes.com/athletic/team/manchester-united/"}],"upcoming_fixtures":[{"opponent":"高雲地利 Coventry City","venue_code":"H","date":"12/05（延遲）","competition":"英超"},{"opponent":"水晶宮 Crystal Palace","venue_code":"A","date":"12/13 (日)","competition":"英超"},{"opponent":"阿仙奴 Arsenal","venue_code":"A","date":"12/20 (日)","competition":"英超"},{"opponent":"諾定咸森林 Nottm Forest","venue_code":"H","date":"12/27 (日)","competition":"英超"},{"opponent":"新特蘭 Sunderland","venue_code":"H","date":"12/30 (三)","competition":"英超"}],"standings":[{"pos":1,"team":"阿仙奴 Arsenal","played":"13","gd":"+10","pts":"30","is_utd":false},{"pos":2,"team":"曼城 Man City","played":"13","gd":"+10","pts":"26","is_utd":false},{"pos":3,"team":"利物浦 Liverpool","played":"13","gd":"+9","pts":"25","is_utd":false},{"pos":4,"team":"白禮頓 Brighton","played":"13","gd":"+6","pts":"23","is_utd":false},{"pos":5,"team":"般尼茅夫 Bournemouth","played":"13","gd":"+5","pts":"22","is_utd":false},{"pos":6,"team":"賓福特 Brentford","played":"13","gd":"+4","pts":"21","is_utd":false},{"divider":true},{"pos":15,"team":"諾定咸森林 Nottm Forest","played":"13","gd":"-7","pts":"13","is_utd":false},{"pos":16,"team":"富咸 Fulham","played":"13","gd":"-8","pts":"12","is_utd":false},{"pos":17,"team":"葉士域治 Ipswich Town","played":"13","gd":"-9","pts":"12","is_utd":false},{"pos":18,"team":"新特蘭 Sunderland","played":"13","gd":"-12","pts":"9","is_utd":false},{"pos":19,"team":"曼聯 Man Utd","played":"13","gd":"-14","pts":"8","is_utd":true},{"pos":20,"team":"水晶宮 Crystal Palace","played":"13","gd":"-17","pts":"7","is_utd":false}],"standings_note":"截至 2026-12-05 第 13 輪戰罷","legend":{"id":"eric-cantona","name_zh":"艾力·簡東拿","name_en":"Eric Cantona","nickname":"奧脫福國王（King Eric）","era":"1992–1997","position":"前鋒／進攻中場","shirt_number":"7","appearances":185,"goals":82,"honours":"4 次英超冠軍、2 次足總盃冠軍","bio":"1992 年 11 月，曼聯僅以 120 萬英鎊從列斯聯簽下簡東拿，這筆交易徹底改寫了球會與英超歷史。他豎起衣領、昂首闊步的王者氣場，為年輕的「92 班」樹立了最高標準，帶領紅魔打破 26 年聯賽冠軍荒，開啟費格遜王朝的黃金時代。","quote":"「當海鷗跟隨拖網漁船，是因為牠們以為沙甸魚會被拋進海裡。」","fun_facts":["經典的「豎起衣領」其實純屬偶然——據簡東拿本人透露，某天作客比賽天氣太冷，他隨手把球衣領口翻上來保暖，結果那天球隊贏波，他便當作幸運習慣沿用至今。","當年曼聯簽下他其實是「意外收穫」：列斯聯原本打電話向曼聯詢問左閘艾榮（Denis Irwin）的轉會意向，費格遜隨口反問「那簡東拿賣不賣？」，竟在 24 小時內促成英超史上最超值轉會。","掛靴後他並沒有轉當英超領隊，反而投身法國電影界成為演員，甚至主演過康城影展入圍電影《尋找簡東拿》（Looking for Eric），演的正是「自己」。"],"image":"assets/cover-legend.jpg"}}</script>
+  <script id="archive-index" type="application/json">[{"date":"2026-12-05","headline":"卡靈頓基地遭抗議球迷封鎖阻隊巴出發！曼聯主場對高雲地利被迫延遲開賽","legend_id":"eric-cantona","file":"archive/2026-12-05.html"}]</script>
+
+  <script>
+    (function () {
+      const BASE_PATH = "";
+      const edition = JSON.parse(document.getElementById("edition-data").textContent);
+      const archives = JSON.parse(document.getElementById("archive-index").textContent);
+
+      const FALLBACK_HERO = BASE_PATH + "assets/hero-old-trafford.jpg";
+      const FALLBACK_NEWS = BASE_PATH + "assets/cover-news.jpg";
+      const FALLBACK_LEGEND = BASE_PATH + "assets/cover-legend.jpg";
+
+      function resolveAsset(url, fallback) {
+        if (!url) return fallback;
+        if (/^https?:\/\//i.test(url)) return url;
+        return BASE_PATH + url.replace(/^\/+/, "");
+      }
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Theme handling
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeText = document.getElementById("themeText");
+      function applyTheme(t) {
+        root.setAttribute("data-theme", t);
+        localStorage.setItem("mufc_daily_theme", t);
+        if (t === "light") {
+          themeIcon.textContent = "🌙";
+          themeText.textContent = "深色";
+        } else {
+          themeIcon.textContent = "☀️";
+          themeText.textContent = "淺色";
+        }
+      }
+      applyTheme(localStorage.getItem("mufc_daily_theme") || "dark");
+      themeToggle.addEventListener("click", () => {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      // Header & Ticker
+      document.getElementById("editionDateBadge").textContent = edition.date_display || edition.date;
+      document.getElementById("aiModeChip").textContent = edition.ai_mode || "AI 繁中整理";
+      const utdRow = (edition.standings || []).find(r => r.is_utd);
+      document.getElementById("tickerLeague").innerHTML = utdRow
+        ? `英超排名：<strong>第 ${esc(utdRow.pos)} 位（${esc(utdRow.pts)} 分／${esc(utdRow.played)} 賽）</strong>`
+        : "英超聯賽追蹤中";
+      if (edition.featured_match) {
+        document.getElementById("tickerNext").innerHTML =
+          `焦點賽事：<strong>${esc(edition.featured_match.home)} vs ${esc(edition.featured_match.away)}</strong>（${esc(edition.featured_match.status)}）`;
+      }
+
+      // Hero
+      const hero = edition.hero || (edition.news && edition.news[0]) || {};
+      const heroImg = document.getElementById("heroImg");
+      heroImg.src = resolveAsset(hero.image, FALLBACK_HERO);
+      heroImg.onerror = () => { heroImg.onerror = null; heroImg.src = FALLBACK_HERO; };
+      document.getElementById("heroBadge").textContent = hero.badge || "今日重磅頭條";
+      document.getElementById("heroSource").textContent = hero.source || "綜合媒體";
+      document.getElementById("heroTime").textContent = hero.published || edition.date;
+      document.getElementById("heroTitle").textContent = hero.title_zh || "";
+      document.getElementById("heroSummary").textContent = hero.summary_zh || "";
+      document.getElementById("heroLink").href = hero.url || "https://www.goal.com/en/team/manchester-united/c6bf7r1uz0dorxdmhbfunac0j";
+      document.getElementById("heroEnTitle").textContent = hero.title_en ? `原文：${hero.title_en}` : "";
+      document.getElementById("editorBrief").textContent = edition.editor_brief || "";
+
+      // Match Spotlight
+      const fm = edition.featured_match || {};
+      document.getElementById("matchStatusTag").textContent = fm.status || "即將上演";
+      document.getElementById("featuredMatchMeta").textContent = `${fm.competition || "英超"} · ${fm.date || ""} · ${fm.venue || ""}`;
+      const homeEl = document.getElementById("featuredHome");
+      const awayEl = document.getElementById("featuredAway");
+      homeEl.textContent = fm.home || "曼聯";
+      awayEl.textContent = fm.away || "";
+      if (/曼聯|Man.*Utd|Manchester United/i.test(fm.home || "")) homeEl.classList.add("utd");
+      if (/曼聯|Man.*Utd|Manchester United/i.test(fm.away || "")) awayEl.classList.add("utd");
+      document.getElementById("featuredScore").textContent = fm.score || "VS";
+      if (fm.note) {
+        const noteEl = document.getElementById("featuredMatchNote");
+        noteEl.textContent = fm.note;
+        noteEl.style.display = "block";
+      }
+      if (fm.lineups && (fm.lineups.utd || fm.lineups.opponent)) {
+        const lb = document.getElementById("lineupBox");
+        lb.style.display = "block";
+        document.getElementById("lineupContent").innerHTML =
+          `<div><strong>曼聯正選：</strong>${esc(fm.lineups.utd)}</div>` +
+          (fm.lineups.opponent ? `<div style="margin-top:6px;"><strong>對手正選：</strong>${esc(fm.lineups.opponent)}</div>` : "");
+      }
+
+      const lm = edition.last_result || {};
+      document.getElementById("lastMatchDate").textContent = `上一場戰果 · ${lm.date || ""}`;
+      document.getElementById("lastMatchText").textContent = lm.summary || "暫無資料";
+
+      const formWrap = document.getElementById("formPills");
+      (edition.recent_form || []).forEach(item => {
+        const span = document.createElement("span");
+        span.className = `form-pill form-${item.result}`;
+        span.textContent = item.result;
+        span.title = item.detail || item.result;
+        formWrap.appendChild(span);
+      });
+
+      // News Grid + Filter & Search
+      const catLabels = {
+        headline: "重磅頭條",
+        transfer: "轉會與球會",
+        x: "X 名記動態"
+      };
+      let activeCat = "all";
+      let searchQuery = "";
+
+      function renderNews() {
+        const grid = document.getElementById("newsGrid");
+        const items = (edition.news || []).filter(item => {
+          const catMatch = activeCat === "all" || item.category === activeCat;
+          const q = searchQuery.trim().toLowerCase();
+          const textMatch = !q || [item.title_zh, item.summary_zh, item.title_en, item.source]
+            .join(" ").toLowerCase().includes(q);
+          return catMatch && textMatch;
+        });
+
+        if (!items.length) {
+          grid.innerHTML = `<div class="empty-state">找不到符合條件的新聞，請切換分類或清除搜尋關鍵字。</div>`;
+          return;
+        }
+
+        grid.innerHTML = items.map(item => {
+          const imgSrc = resolveAsset(item.image, FALLBACK_NEWS);
+          const catClass = item.category === "x" ? "cat-x" : (item.category === "transfer" ? "cat-transfer" : "");
+          const catLabel = catLabels[item.category] || "曼聯快訊";
+          return `
+            <article class="news-card">
+              <div class="news-thumb-wrap">
+                <img class="news-thumb" src="${esc(imgSrc)}" alt="${esc(item.title_zh)}" loading="lazy"
+                     onerror="this.onerror=null;this.src='${esc(FALLBACK_NEWS)}';" />
+                <span class="cat-pill ${catClass}">${esc(catLabel)}</span>
+              </div>
+              <div class="news-body">
+                <div class="news-meta">
+                  <span class="source-badge">${esc(item.source)}</span>
+                  <span>${esc(item.published || edition.date)}</span>
+                </div>
+                <h3 class="news-title">${esc(item.title_zh)}</h3>
+                <p class="news-summary">${esc(item.summary_zh)}</p>
+                ${item.title_en ? `<div class="news-en-title">${esc(item.title_en)}</div>` : ""}
+                <div class="news-footer">
+                  <a class="read-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">閱讀原文 ↗</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("filterTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderNews();
+      });
+      document.getElementById("newsSearch").addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderNews();
+      });
+      renderNews();
+
+      // Pundits
+      const punditList = document.getElementById("punditList");
+      punditList.innerHTML = (edition.pundits || []).map(p => `
+        <article class="pundit-card">
+          <div class="pundit-top">
+            <div class="pundit-person">
+              <div class="pundit-avatar">${esc(p.initials || "MU")}</div>
+              <div>
+                <div class="pundit-name">${esc(p.pundit)}</div>
+                <div class="pundit-outlet">${esc(p.outlet)} · ${esc(p.published || edition.date)}</div>
+              </div>
+            </div>
+            <span class="topic-tag">${esc(p.tag || "名宿評論")}</span>
+          </div>
+          <div class="pundit-quote">「${esc(p.quote_zh)}」</div>
+          <p class="pundit-analysis">${esc(p.analysis_zh)}</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span style="font-size:0.75rem; color:var(--text-muted);">${p.title_en ? esc(p.title_en) : ""}</span>
+            <a class="read-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">查看評論原文 ↗</a>
+          </div>
+        </article>
+      `).join("");
+
+      // Upcoming Fixtures
+      document.getElementById("upcomingList").innerHTML = (edition.upcoming_fixtures || []).map(f => `
+        <div class="fixture-item">
+          <div class="fixture-opp">
+            <span class="venue-pill venue-${f.venue_code === "H" ? "H" : "A"}">${f.venue_code === "H" ? "主" : "客"}</span>
+            <span>${esc(f.opponent)}</span>
+          </div>
+          <div class="fixture-date">
+            <div>${esc(f.date)}</div>
+            <div style="font-size:0.7rem;">${esc(f.competition || "英超")}</div>
+          </div>
+        </div>
+      `).join("");
+
+      // Standings
+      document.getElementById("standingsBody").innerHTML = (edition.standings || []).map(row => {
+        if (row.divider) {
+          return `<tr class="divider-row"><td colspan="5">• • •</td></tr>`;
+        }
+        const zoneDot = row.pos <= 4
+          ? `<span class="zone-dot zone-ucl"></span>`
+          : (row.pos >= 18 ? `<span class="zone-dot zone-rel"></span>` : "");
+        return `
+          <tr class="${row.is_utd ? "utd-row" : ""}">
+            <td class="pos">${zoneDot}${esc(row.pos)}</td>
+            <td>${esc(row.team)}</td>
+            <td class="num">${esc(row.played)}</td>
+            <td class="num">${esc(row.gd)}</td>
+            <td class="num"><strong>${esc(row.pts)}</strong></td>
+          </tr>
+        `;
+      }).join("");
+      document.getElementById("standingsUpdated").textContent = edition.standings_note || "英超最新積分";
+
+      // Legend of the Day
+      const lg = edition.legend || {};
+      const legendImg = document.getElementById("legendImg");
+      legendImg.src = resolveAsset(lg.image, FALLBACK_LEGEND);
+      legendImg.onerror = () => { legendImg.onerror = null; legendImg.src = FALLBACK_LEGEND; };
+      document.getElementById("legendShirt").textContent = `#${lg.shirt_number || "7"}`;
+      document.getElementById("legendEra").textContent = lg.era || "";
+      document.getElementById("legendPos").textContent = lg.position || "";
+      document.getElementById("legendApps").textContent = lg.appearances ? `${lg.appearances} 場` : "—";
+      document.getElementById("legendGoals").textContent = (lg.goals !== undefined && lg.goals !== null) ? `${lg.goals} 球` : "—";
+      document.getElementById("legendHonours").textContent = lg.honours || "";
+      document.getElementById("legendNameZh").textContent = lg.name_zh || "";
+      document.getElementById("legendNameEn").textContent = lg.name_en || "";
+      document.getElementById("legendNickname").textContent = lg.nickname ? `綽號：${lg.nickname}` : "";
+      document.getElementById("legendBio").textContent = lg.bio || "";
+      document.getElementById("legendQuote").textContent = lg.quote || "";
+      document.getElementById("legendFacts").innerHTML = (lg.fun_facts || []).map((fact, idx) => `
+        <li>
+          <span class="fact-num">${idx + 1}</span>
+          <span>${esc(fact)}</span>
+        </li>
+      `).join("");
+
+      // Archives Switcher
+      const select = document.getElementById("archiveSelect");
+      const chipsWrap = document.getElementById("archiveChips");
+      const sortedArchives = [...(archives || [])].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      document.getElementById("archiveCount").textContent = `目前已存檔 ${sortedArchives.length} 期`;
+
+      sortedArchives.forEach((entry, index) => {
+        const targetHref = index === 0
+          ? (BASE_PATH + "index.html")
+          : (BASE_PATH + entry.file);
+
+        const opt = document.createElement("option");
+        opt.value = targetHref;
+        opt.textContent = index === 0 ? `${entry.date}（最新）` : entry.date;
+        if (entry.date === edition.date) opt.selected = true;
+        select.appendChild(opt);
+
+        const chip = document.createElement("a");
+        chip.className = "archive-chip" + (entry.date === edition.date ? " current" : "");
+        chip.href = targetHref;
+        chip.title = entry.headline || entry.date;
+        chip.textContent = index === 0 ? `${entry.date} · 最新一期` : entry.date;
+        chipsWrap.appendChild(chip);
+      });
+
+      select.addEventListener("change", () => {
+        if (select.value) window.location.href = select.value;
+      });
+
+      // Footer
+      document.getElementById("footerDate").textContent = edition.date_display || edition.date;
+      document.getElementById("footerGenTime").textContent = edition.generated_at || "";
+    })();
+  </script>
+</body>
+</html>
