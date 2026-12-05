@@ -99,6 +99,7 @@ jobs:
   deploy_pages:
     name: 發布靜態網頁至 GitHub Pages
     needs: [build_pages]
+    if: always() && needs.build_pages.result == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
