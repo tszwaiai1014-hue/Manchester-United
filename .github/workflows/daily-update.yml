@@ -68,14 +68,11 @@ jobs:
             git push
           fi
 
-  deploy_pages:
-    name: 發布靜態網頁至 GitHub Pages
+  build_pages:
+    name: 打包靜態網頁檔案
     needs: [update_news]
     if: always() && (needs.update_news.result == 'success' || needs.update_news.result == 'skipped')
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: 檢出最新程式碼
         uses: actions/checkout@v4
@@ -89,15 +86,24 @@ jobs:
           cp .nojekyll _site/
           cp -r assets _site/assets
           cp -r archive _site/archive
+          ls -la _site
 
       - name: 設定 GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: 上傳網站成品
-        uses: actions/upload-pages-artifact@v3
+      - name: 上傳網站成品 (Artifact v4)
+        uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
+  deploy_pages:
+    name: 發布靜態網頁至 GitHub Pages
+    needs: [build_pages]
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: 部署到 GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
